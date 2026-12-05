@@ -76,4 +76,15 @@ class LibraryTest {
         assertThrows(IllegalArgumentException.class,
                 () -> library.returnCopy("X", DAY));
     }
+    @Test
+    void searchFindsBooksIgnoringCase() {
+    	assertEquals(1, library.searchByTitle("software").size());
+    }
+    @Test
+    void searchWithNoMatchReturnsEmptyList() {
+    	assertTrue(library.searchByTitle("xyz").isEmpty());
+    }
 }
+
+
+//git branch

@@ -13,6 +13,17 @@ public class Library {
     private final Map<String, Copy> copies = new HashMap<>();
     private final Map<String, Member> members = new HashMap<>();
     private final List<Loan> loans = new ArrayList<>();
+    
+    public List<Book> searchByTitle(String keyword){
+    	List<Book> result = new ArrayList<>();
+    	String key = keyword.toLowerCase();
+    	for (Book book : books.values()) {
+    		if(book.getTitle().toLowerCase().contains(key)) {
+    			result.add(book);
+    		}
+    	}
+    	return result;
+    }
 
     public void addBook(Book book) {
         books.put(book.getIsbn(), book);
@@ -39,7 +50,7 @@ public class Library {
         if (member == null) {
             throw new IllegalArgumentException("Unknown member: " + memberNumber);
         }
-        Copy copy = copies.get(inventoryNumber);
+        Copy copy = copies.get(inventoryNumber); //recherchre
         if (copy == null) {
             throw new IllegalArgumentException("Unknown copy: " + inventoryNumber);
         }
